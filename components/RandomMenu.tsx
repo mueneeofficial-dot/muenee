@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { menus } from "@/data";
@@ -55,19 +55,25 @@ const categories = [
 export default function RandomMenu() {
   const [menu, setMenu] = useState(menus[0]);
   const [loading, setLoading] = useState(false);
-  const [favorite, setFavorite] = useState(false);
 
   const [selectedCategory, setSelectedCategory] =
     useState("ทั้งหมด");
-
-  useEffect(() => {
-    setFavorite(isFavorite(menu.id));
-  }, [menu.id]);
-
+const favorite = useSyncExternalStore(
+(callback) => {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener("muenee:favorites-updated", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("muenee:favorites-updated", callback);
+  };
+},
+() => isFavorite(menu.id),
+() => false
+);
   const toggleHeart = () => {
-    const updated = saveFavorite(menu.id);
-
-    setFavorite(updated.includes(menu.id));
+    saveFavorite(menu.id);
+    window.dispatchEvent(new Event("muenee:favorites-updated"));
   };
 
   const randomMenu = (
@@ -616,3 +622,4 @@ export default function RandomMenu() {
     </section>
   );
 }
+

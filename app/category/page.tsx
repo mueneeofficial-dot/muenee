@@ -40,12 +40,14 @@ const categories = [
   },
 ];
 
-
 export const metadata: Metadata = {
+  title: "หมวดอาหาร",
+  description: "เลือกหมวดอาหารไทย อาหารอีสาน ก๋วยเตี๋ยว ของหวาน และเครื่องดื่มบน MueNee",
   alternates: {
     canonical: "/category",
   },
 };
+
 export default function CategoryPage() {
   return (
     <main className="min-h-screen bg-orange-50 py-12 transition-colors duration-500 dark:bg-slate-950">

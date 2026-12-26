@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -125,7 +125,7 @@ export default function CategoryMenuList({
                 <>
                   {" "}
                   <span className="font-bold text-gray-700 dark:text-gray-200">
-                    "{search}"
+                    &quot;{search}&quot;
                   </span>
                 </>
               )}

@@ -1,3 +1,4 @@
+﻿import { randomInt } from "crypto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -268,10 +269,7 @@ export default async function CategorySlugPage({
   const randomMenu =
     categoryMenus.length > 0
       ? categoryMenus[
-          Math.floor(
-            Math.random() *
-              categoryMenus.length
-          )
+          randomInt(0, categoryMenus.length)
         ]
       : null;
 
