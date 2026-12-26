@@ -4,6 +4,7 @@ import Link from "next/link";
 import { menus } from "@/data";
 import { Menu } from "@/lib/menu";
 import FavoriteButton from "@/components/FavoriteButton";
+import { RecipeActionBar } from "@/components/RecipeActionBar"; // <-- เพิ่มตรงนี้
 
 import {
   ArrowLeft,
@@ -26,7 +27,6 @@ const categoryMap: Record<string, string> = {
   เครื่องดื่ม: "drinks",
 };
 
-
 export async function generateMetadata({
   params,
 }: {
@@ -39,6 +39,7 @@ export async function generateMetadata({
     },
   };
 }
+
 export default async function RecipePage({
   params,
 }: {
@@ -102,6 +103,7 @@ export default async function RecipePage({
   }
 
   const categorySlug = categoryMap[menu.category] ?? "thai";
+  const menuIds: string[] = menus.map((item: Menu) => item.id); // <-- เพิ่มตรงนี้ (ส่งเฉพาะ id เป็น string[])
 
   /* =====================================
      RELATED MENUS
@@ -845,57 +847,66 @@ export default async function RecipePage({
           className="
             mt-12
             flex
-            flex-wrap
-            justify-center
-            gap-3
+            flex-col
+            items-center
+            gap-4
             md:mt-14
           "
         >
-          <Link
-            href="/random"
-            className="
-              inline-flex
-              items-center
-              gap-2
-              rounded-full
-              bg-orange-500
-              px-6
-              py-3.5
-              font-black
-              text-white
-              shadow-lg
-              transition-all
-              hover:-translate-y-0.5
-              hover:bg-orange-600
-              hover:shadow-xl
-            "
-          >
-            <Sparkles size={19} />
-            สุ่มเมนูใหม่
-          </Link>
+          {/* <-- เพิ่มตรงนี้ */}
+          <RecipeActionBar
+            currentSlug={menu.id}
+            recipeSlugs={menuIds}
+            categoryHref={`/category/${categorySlug}`}
+          />
 
-          <Link
-            href="/menus"
-            className="
-              inline-flex
-              items-center
-              gap-2
-              rounded-full
-              bg-gray-800
-              px-6
-              py-3.5
-              font-black
-              text-white
-              transition-all
-              hover:-translate-y-0.5
-              hover:bg-gray-900
-              dark:bg-slate-700
-              dark:hover:bg-slate-600
-            "
-          >
-            <Utensils size={19} />
-            ดูเมนูทั้งหมด
-          </Link>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/random"
+              className="
+                inline-flex
+                items-center
+                gap-2
+                rounded-full
+                bg-orange-500
+                px-6
+                py-3.5
+                font-black
+                text-white
+                shadow-lg
+                transition-all
+                hover:-translate-y-0.5
+                hover:bg-orange-600
+                hover:shadow-xl
+              "
+            >
+              <Sparkles size={19} />
+              สุ่มเมนูใหม่
+            </Link>
+
+            <Link
+              href="/menus"
+              className="
+                inline-flex
+                items-center
+                gap-2
+                rounded-full
+                bg-gray-800
+                px-6
+                py-3.5
+                font-black
+                text-white
+                transition-all
+                hover:-translate-y-0.5
+                hover:bg-gray-900
+                dark:bg-slate-700
+                dark:hover:bg-slate-600
+              "
+            >
+              <Utensils size={19} />
+              ดูเมนูทั้งหมด
+            </Link>
+          </div>
         </div>
 
         {/* FOOTER HINT */}
