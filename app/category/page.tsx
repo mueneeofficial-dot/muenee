@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -39,6 +40,12 @@ const categories = [
   },
 ];
 
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/category",
+  },
+};
 export default function CategoryPage() {
   return (
     <main className="min-h-screen bg-orange-50 py-12 transition-colors duration-500 dark:bg-slate-950">

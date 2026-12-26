@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { menus } from "@/data";
 
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/recipe",
+  },
+};
 export default function RecipePage() {
   return (
     <main className="min-h-screen bg-orange-50 dark:bg-gray-900 px-6 py-20">

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { menus } from "@/data";
@@ -25,6 +26,19 @@ const categoryMap: Record<string, string> = {
   เครื่องดื่ม: "drinks",
 };
 
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  return {
+    alternates: {
+      canonical: `/recipe/${id}`,
+    },
+  };
+}
 export default async function RecipePage({
   params,
 }: {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -65,6 +66,19 @@ type Props = {
   }>;
 };
 
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return {
+    alternates: {
+      canonical: `/category/${slug}`,
+    },
+  };
+}
 export default async function CategorySlugPage({
   params,
   searchParams,
