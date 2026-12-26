@@ -591,7 +591,7 @@ export default function Hero() {
                 dark:text-gray-100
               "
             >
-              เมนูไทยกว่า 1000+
+              {menus.length}+ เมนูอาหาร
             </span>
           </div>
 
